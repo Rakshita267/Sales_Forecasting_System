@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Forecasting System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">MACHINE LEARNING · TIME SERIES ANALYSIS</p>
+    <h1>Sales Forecasting System</h1>
+    <p>Explore historical sales and estimate future demand.</p>
+  </div>
+</header>
+<main class="wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <section class="panel">
+    <h2>Generate a forecast</h2>
+    <p class="muted">Upload a CSV file or use the included sample dataset.</p>
+    <form method="POST" enctype="multipart/form-data">
+      <label for="sales_file">Historical sales CSV (optional)</label>
+      <input id="sales_file" type="file" name="sales_file" accept=".csv">
+      <div class="grid">
+        <div>
+          <label for="model">Forecasting model</label>
+          <select id="model" name="model">
+            <option>Random Forest</option>
+            <option>Linear Regression</option>
+          </select>
+        </div>
+        <div>
+          <label for="horizon">Forecast period (days)</label>
+          <input id="horizon" type="number" name="horizon" min="1" max="90" value="30" required>
+        </div>
+      </div>
+      <button type="submit">Generate forecast</button>
+    </form>
+    <p class="hint"><strong>CSV format:</strong> include columns named <code>Date</code> and <code>Units_Sold</code>. Other columns such as Product_ID, Store_ID, Revenue and Promotion may also be present.</p>
+  </section>
+
+  {% if result %}
+  <section class="panel">
+    <div class="result-heading">
+      <div><h2>Forecast results</h2><p class="muted">Data source: {{ result.source_name }}</p></div>
+      <span class="tag">{{ result.model_name }}</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>Historical days</span><strong>{{ result.history_days }}</strong></div>
+      <div class="metric"><span>Historical units sold</span><strong>{{ result.total_historical_sales }}</strong></div>
+      <div class="metric"><span>Forecast units</span><strong>{{ result.forecast_total }}</strong></div>
+    </div>
+    <h3>Forecast trend</h3>
+    <img class="chart" src="data:image/png;base64,{{ result.chart }}" alt="Historical sales and future sales forecast chart">
+    <h3>Model evaluation (test data)</h3>
+    <div class="metrics small">
+      <div class="metric"><span>MAE</span><strong>{{ result.mae }}</strong></div>
+      <div class="metric"><span>MSE</span><strong>{{ result.mse }}</strong></div>
+      <div class="metric"><span>RMSE</span><strong>{{ result.rmse }}</strong></div>
+    </div>
+    <h3>Predicted daily sales</h3>
+    <div class="table-scroll">
+      <table><thead><tr><th>Date</th><th>Predicted units sold</th></tr></thead>
+      <tbody>{% for row in result.forecast_rows %}<tr><td>{{ row.date }}</td><td>{{ row.sales }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+  </section>
+  {% endif %}
+  <footer>Academic demonstration project · Sales Forecasting using Machine Learning</footer>
+</main>
+</body>
+</html>

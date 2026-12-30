@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #1e293b; background: #f3f6fb; line-height: 1.55; }
+.wrap { width: min(1000px, 92%); margin: auto; }
+header { background: linear-gradient(120deg, #173b68, #2463a6); color: white; padding: 42px 0 48px; }
+header h1 { margin: 5px 0; font-size: clamp(28px, 5vw, 42px); }
+header p { margin: 5px 0; color: #dbeafe; }
+.eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: bold; }
+main { padding: 28px 0; }
+.panel { background: white; padding: 25px; margin: 0 0 22px; border-radius: 14px; box-shadow: 0 5px 22px #1e293b0d; }
+h2 { margin: 0 0 5px; } h3 { margin-top: 28px; }
+.muted, .hint { color: #64748b; }
+label { display: block; font-weight: bold; margin: 17px 0 7px; }
+input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 7px; background: white; font-size: 15px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+button { margin-top: 22px; padding: 12px 20px; border: 0; border-radius: 7px; background: #1d5da8; color: white; font-size: 15px; font-weight: bold; cursor: pointer; }
+button:hover { background: #164a87; }
+code { background: #eef2ff; padding: 2px 5px; border-radius: 4px; }
+.hint { font-size: 13px; margin-top: 20px; }
+.alert { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; padding: 12px; border-radius: 8px; margin-bottom: 18px; }
+.result-heading { display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+.tag { background: #e0edff; color: #174b83; border-radius: 20px; padding: 7px 12px; font-size: 13px; font-weight: bold; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.metric { background: #f5f8fc; padding: 16px; border-radius: 9px; }
+.metric span { display: block; color: #64748b; font-size: 13px; }
+.metric strong { display: block; margin-top: 5px; font-size: 23px; }
+.small .metric strong { font-size: 20px; }
+.chart { width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; }
+.table-scroll { overflow-x: auto; max-height: 420px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid #e2e8f0; }
+th { background: #f1f5f9; position: sticky; top: 0; }
+footer { text-align: center; color: #64748b; font-size: 13px; padding: 15px 0 28px; }
+@media (max-width: 650px) { .grid, .metrics { grid-template-columns: 1fr; } .panel { padding: 18px; } .result-heading { align-items: flex-start; flex-direction: column; } }
